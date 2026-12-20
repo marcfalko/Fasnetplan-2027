@@ -1,18 +1,132 @@
-<!doctype html><html lang="de"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NZ Reicheneck · Fasnet 2027</title><style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14243b;background:#f2f5fa}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#132d52,#236d85);color:white;padding:24px 18px 20px}header .wrap,main{max-width:780px;margin:auto}h1{font-size:1.55rem;margin:4px 0}header p{margin:5px 0;opacity:.88}main{padding:16px}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #bdcad8;border-radius:10px;background:white;color:#14243b}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:#145e7b;color:white;font-weight:650}button:disabled{opacity:.55;cursor:not-allowed}.filters{display:grid;grid-template-columns:1fr 140px;gap:10px;margin-bottom:15px}.card{background:white;border:1px solid #dce5ee;border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 3px 12px #14243b0b}.cardhead{padding:16px}.date{color:#236d85;font-weight:750;font-size:.85rem}.card h2{font-size:1.12rem;margin:6px 0}.muted{color:#506175;font-size:.9rem}.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.badge{background:#e6f3f8;color:#174b61;border-radius:20px;padding:5px 9px;font-size:.82rem}.badge.warn{background:#fff0eb;color:#a63d24}.badge.ok{background:#e8f6eb;color:#17643a}.details{border-top:1px solid #e5ebf1;padding:14px 16px}details summary{cursor:pointer;font-weight:700;color:#145e7b}dl{display:grid;grid-template-columns:115px 1fr;gap:8px;margin:14px 0;font-size:.9rem}dt{color:#5b6c7e}dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}.role{background:#f5f8fb;padding:12px;border-radius:12px;margin-top:12px}.role h3{margin:0 0 8px;font-size:.97rem}.names{font-size:.9rem;min-height:22px;margin:7px 0}.formrow{display:flex;gap:8px}.formrow input{min-width:0}.status{font-size:.85rem;margin-top:7px;color:#566a7d}.error{color:#b1262c}.notice{background:#fff8e8;border:1px solid #f2dba1;padding:12px;border-radius:12px;font-size:.88rem;margin-bottom:14px}footer{text-align:center;color:#5a6b7d;font-size:.8rem;padding:18px}.empty{padding:24px;text-align:center}@media(max-width:420px){.filters{grid-template-columns:1fr}dl{grid-template-columns:100px 1fr}.formrow{flex-direction:column}}@media(prefers-color-scheme:dark){:root{background:#101b2b;color:#e8f0f8}.card{background:#1c2a3d;border-color:#33445a}.details{border-color:#33445a}.role{background:#25364a}.muted,dt,.status,footer{color:#bdcbd9}.notice{background:#473a22;color:#ffe8b0;border-color:#745a2b}.badge{background:#28475a;color:#d9f3ff}input,select{background:#1c2a3d;color:white;border-color:#52637a}}
-</style></head><body><header><div class="wrap"><div>NZ REICHENECK</div><h1>Narrenfahrplan 2027</h1><p>Termine · Busfahrten · Helferanmeldungen</p></div></header><main><div class="notice">Die Busauslastung ist der Planungsstand aus der Excel-Datei, keine Live-Busreservierung. Helferanmeldungen werden online gespeichert und sind für alle Nutzer der App sichtbar. Ohne Mitglieder-Login ist der Zugriff nicht auf Vereinsmitglieder begrenzt.</div><div class="filters"><input id="search" type="search" placeholder="Veranstaltung oder Ort suchen" aria-label="Veranstaltung suchen"><select id="filter" aria-label="Veranstaltungen filtern"><option value="all">Alle Termine</option><option value="bus">Mit Busfahrt</option><option value="umzug">Umzüge</option><option value="band">Brass Bandits</option></select></div><div id="cards"></div><p id="globalStatus" class="status" aria-live="polite"></p></main><footer>NZ Reicheneck · Stand: Veranstaltungsübersicht 2027</footer><script>
-const EVENTS=[{"id": "fasnet-2027-01-05-1", "date": "2027-01-05", "place": "NZ Neuffen", "kind": "Häsabstauben", "start": "18:00", "band": "19:00", "number": "n.v.", "carrier": "n.v.", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 0}, {"id": "fasnet-2027-01-06-2", "date": "2027-01-06", "place": "NZ Reicheneck", "kind": "Häsabstauben", "start": "14:00", "band": "Ja – Uhrzeit offen", "number": "n.v.", "carrier": "n.v.", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 0}, {"id": "fasnet-2027-01-07-3", "date": "2027-01-07", "place": "NZ Mottles-Heer Pfullingen", "kind": "Häsabstauben", "start": "18:00", "band": "ca. 20:00", "number": "n.v.", "carrier": "n.v.", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 0}, {"id": "fasnet-2027-01-08-4", "date": "2027-01-08", "place": "Gischbl-Weiber St. Johann", "kind": "Brauchtumsabend", "start": "20:00", "band": "Ja – Uhrzeit offen", "number": "n.v.", "carrier": "n.v.", "bus": true, "used": 43, "capacity": 49, "depart": "19:00", "return_time": "00:30", "bread": "", "notes": "", "bread_capacity": 2, "sign_capacity": 0}, {"id": "fasnet-2027-01-09-5", "date": "2027-01-09", "place": "Degerschlachter Wildsaua", "kind": "Umzug", "start": "14:00", "band": "20:40", "number": "26 von 69", "carrier": "", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 1}, {"id": "fasnet-2027-01-10-6", "date": "2027-01-10", "place": "Hungerberg Hexen Münsingen", "kind": "Umzug", "start": "13:31", "band": "", "number": "55 von 66", "carrier": "", "bus": true, "used": 51, "capacity": 78, "depart": "11:00", "return_time": "17:00", "bread": "", "notes": "", "bread_capacity": 2, "sign_capacity": 1}, {"id": "fasnet-2027-01-15-7", "date": "2027-01-15", "place": "Krum-Hexen Bronnweiler", "kind": "Brauchtumsabend", "start": "19:01", "band": "21:30", "number": "n.v.", "carrier": "n.v.", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 0}, {"id": "fasnet-2027-01-16-8", "date": "2027-01-16", "place": "NZ Krautscheisser Unterhausen", "kind": "Fasnetsviertel", "start": "19:00", "band": "21:00 & 23:59", "number": "n.v.", "carrier": "n.v.", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 0}, {"id": "fasnet-2027-01-17-9", "date": "2027-01-17", "place": "NZ Reicheneck", "kind": "Kinderfasnet", "start": "12:15", "band": "", "number": "n.v.", "carrier": "n.v.", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 0}, {"id": "fasnet-2027-01-22-10", "date": "2027-01-22", "place": "NZ Sickenhausen", "kind": "Brauchtumsabend", "start": "19:00", "band": "22:15", "number": "n.v.", "carrier": "n.v.", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 0}, {"id": "fasnet-2027-01-23-11", "date": "2027-01-23", "place": "Hochdorfer Dalba Hexa", "kind": "Umzug", "start": "15:30", "band": "", "number": "14 Tage vor Umzug", "carrier": "", "bus": true, "used": 50, "capacity": 49, "depart": "", "return_time": "", "bread": "", "notes": "Anmeldung vor Ort 13:00–14:30 Uhr; Rückmeldung Kontrollarmbänder vor Ort abgeben", "bread_capacity": 2, "sign_capacity": 1}, {"id": "fasnet-2027-01-24-12", "date": "2027-01-24", "place": "Männerverein Reutlingen", "kind": "Umzug", "start": "13:11", "band": "", "number": "", "carrier": "", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 1}, {"id": "fasnet-2027-01-29-13", "date": "2027-01-29", "place": "Überraschung", "kind": "Überraschungsevent", "start": "19:31", "band": "", "number": "n.v.", "carrier": "n.v.", "bus": true, "used": 50, "capacity": 49, "depart": "18:30", "return_time": "00:30", "bread": "", "notes": "", "bread_capacity": 2, "sign_capacity": 0}, {"id": "fasnet-2027-01-30-14", "date": "2027-01-30", "place": "FNZ Reutlingen Gretle Hexa", "kind": "Kinderfasnet", "start": "tba", "band": "", "number": "n.v.", "carrier": "n.v.", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 0}, {"id": "fasnet-2027-01-30-15", "date": "2027-01-30", "place": "FNZ Reutlingen Gretle Hexa", "kind": "Hallenfasnet", "start": "tba", "band": "", "number": "n.v.", "carrier": "n.v.", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 0}, {"id": "fasnet-2027-01-31-16", "date": "2027-01-31", "place": "NV Dornstetter Drillerhansele", "kind": "Umzug", "start": "13:00", "band": "", "number": "", "carrier": "", "bus": true, "used": 63, "capacity": 78, "depart": "10:30", "return_time": "17:00", "bread": "", "notes": "", "bread_capacity": 2, "sign_capacity": 1}, {"id": "fasnet-2027-02-04-17", "date": "2027-02-04", "place": "Täleshexen Aichtal\nEningen\nAltersheim Orschel-Hagen", "kind": "Rathaussturm\nKinderumzug\nBesuch", "start": "tba\n14:00\ntba", "band": "Ja – Uhrzeit offen\n–\nJa – Uhrzeit offen", "number": "n.v.", "carrier": "n.v.", "bus": true, "used": 52, "capacity": 49, "depart": "", "return_time": "", "bread": "", "notes": "Gleicher Bus – Fahrt von Termin zu Termin", "bread_capacity": 2, "sign_capacity": 1}, {"id": "fasnet-2027-02-05-18", "date": "2027-02-05", "place": "Rehaklinik Bad Urach", "kind": "Besuch", "start": "16:00", "band": "16:30", "number": "n.v.", "carrier": "n.v.", "bus": false, "used": null, "capacity": null, "depart": "", "return_time": "", "bread": "", "notes": "", "bread_capacity": 0, "sign_capacity": 0}, {"id": "fasnet-2027-02-05-19", "date": "2027-02-05", "place": "NZ Hirschau", "kind": "Brauchtumsabend", "start": "20:00", "band": "Ja – Uhrzeit offen", "number": "n.v.", "carrier": "n.v.", "bus": true, "used": 51, "capacity": 49, "depart": "19:00", "return_time": "00:30", "bread": "", "notes": "", "bread_capacity": 2, "sign_capacity": 0}, {"id": "fasnet-2027-02-06-20", "date": "2027-02-06", "place": "NZ Großengstingen", "kind": "Umzug", "start": "13:31", "band": "", "number": "", "carrier": "", "bus": true, "used": 56, "capacity": 78, "depart": "11:00", "return_time": "??", "bread": "", "notes": "anschließend Weiterfahrt nach Walddorfhäslach ( nur Hinfahrt) Veranstaltung mit in den Plan aufnehmen? Wann Abfahrt von Engstingen?", "bread_capacity": 2, "sign_capacity": 1}, {"id": "fasnet-2027-02-07-21", "date": "2027-02-07", "place": "Narrenvereinigung Eglingen", "kind": "Umzug", "start": "13:30", "band": "", "number": "", "carrier": "", "bus": true, "used": 56, "capacity": 78, "depart": "11:00", "return_time": "17:00", "bread": "", "notes": "", "bread_capacity": 2, "sign_capacity": 1}, {"id": "fasnet-2027-02-08-22", "date": "2027-02-08", "place": "NZ Trochtelfingen", "kind": "Umzug", "start": "13:31", "band": "", "number": "", "carrier": "", "bus": true, "used": 68, "capacity": 78, "depart": "11:00", "return_time": "17:00", "bread": "", "notes": "", "bread_capacity": 2, "sign_capacity": 1}, {"id": "fasnet-2027-02-09-23", "date": "2027-02-09", "place": "NZ Steinhilben", "kind": "Umzug", "start": "13:30", "band": "", "number": "", "carrier": "", "bus": true, "used": 67, "capacity": 78, "depart": "11:00", "return_time": "17:00", "bread": "", "notes": "", "bread_capacity": 2, "sign_capacity": 1}];
-const URL='https://vzjxupaomsqknydzqocz.supabase.com';
-const KEY='sb_publishable_ojMxbw--lgHXcKZgFJD27g_oQviaPs';
-const root=document.getElementById('cards'),status=document.getElementById('globalStatus');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dateText=d=>new Date(d+'T12:00:00').toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
-const val=x=>x||'Noch offen';
-let signups=[];
-function roleHtml(e,role,label,cap){let list=signups.filter(x=>x.event_id===e.id&&x.role===role),full=list.length>=cap;return `<section class="role"><h3>${label} (${list.length}/${cap})</h3><div class="names">${list.length?list.map(x=>esc(x.member_name)).join(' · '):'Noch niemand eingetragen'}</div><form data-event="${esc(e.id)}" data-role="${role}" class="formrow"><input name="name" required minlength="3" maxlength="80" placeholder="Vor- und Nachname" aria-label="Name für ${label}"><button ${full?'disabled':''} type="submit">${full?'Voll':'Eintragen'}</button></form><div class="status" aria-live="polite"></div></section>`}
-function render(){let q=document.getElementById('search').value.toLocaleLowerCase('de'),f=document.getElementById('filter').value;let shown=EVENTS.filter(e=>(e.place+' '+e.kind).toLocaleLowerCase('de').includes(q)&&(f==='all'||f==='bus'&&e.bus||f==='umzug'&&e.sign_capacity||f==='band'&&e.band&&!['n.v.','nein'].includes(e.band.toLowerCase())));root.innerHTML=shown.map(e=>{let free=e.capacity-e.used;let badge=e.bus?`<span class="badge ${free<0?'warn':'ok'}">Bus: ${e.used}/${e.capacity} · ${free<0?Math.abs(free)+' überbelegt':free+' frei'}</span>`:'';return `<article class="card"><div class="cardhead"><div class="date">${dateText(e.date)}</div><h2>${esc(e.kind)} · ${esc(e.place)}</h2><div class="muted">Beginn: ${esc(val(e.start))}${e.bus?' · Busabfahrt: '+esc(val(e.depart)):''}</div><div class="badges">${badge}${e.sign_capacity?'<span class="badge">Schildträger</span>':''}${e.bread_capacity?'<span class="badge">Brötchenschmierer</span>':''}</div></div><div class="details"><details><summary>Details & Anmeldung anzeigen</summary><dl><dt>Brass Bandits</dt><dd>${esc(val(e.band))}</dd><dt>Laufnummer</dt><dd>${esc(val(e.number))}</dd><dt>Schildträger</dt><dd>${esc(val(e.carrier))}</dd>${e.bus?`<dt>Busabfahrt</dt><dd>${esc(val(e.depart))}</dd><dt>Rückfahrt</dt><dd>${esc(val(e.return_time))}</dd><dt>Busplätze</dt><dd>${e.used} von ${e.capacity} geplant · ${free<0?Math.abs(free)+' Personen über Kapazität':free+' Plätze frei'}</dd>`:''}${e.notes?`<dt>Hinweise</dt><dd>${esc(e.notes)}</dd>`:''}</dl>${e.bread_capacity?roleHtml(e,'broetchen','Brötchenschmierer',e.bread_capacity):''}${e.sign_capacity?roleHtml(e,'schild','Schildträger',e.sign_capacity):''}</details></div></article>`}).join('')||'<div class="empty">Keine passenden Termine.</div>'}
-async function api(path,options={}){let res=await fetch(URL+'/rest/v1/'+path,{...options,headers:{apikey:KEY,'Content-Type':'application/json',...(options.headers||{})}});if(!res.ok){let text=await res.text();throw Error(text.slice(0,350))}return res.status===204?null:res.json()}
-async function refresh(){try{signups=await api('fasnet_signups?select=event_id,role,member_name&order=created_at.asc');status.textContent='Anmeldeliste aktualisiert.';status.className='status';render()}catch(err){status.textContent='Online-Anmeldungen nicht erreichbar: '+err.message;status.className='status error';render()}}
-root.addEventListener('submit',async ev=>{let form=ev.target.closest('form[data-event]');if(!form)return;ev.preventDefault();let name=form.elements.name.value.trim().replace(/\s+/g,' ');let msg=form.querySelector('.status');if(name.length<3||name.length>80){msg.textContent='Bitte Vor- und Nachnamen eingeben.';return}let button=form.querySelector('button');button.disabled=true;msg.textContent='Speichere ...';try{await api('fasnet_signups',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({event_id:form.dataset.event,role:form.dataset.role,member_name:name})});await refresh();status.textContent='Anmeldung gespeichert: '+name}catch(err){msg.textContent='Anmeldung fehlgeschlagen: '+err.message;msg.className='status error';button.disabled=false}});
-document.getElementById('search').addEventListener('input',render);document.getElementById('filter').addEventListener('change',render);render();refresh();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NZ Reicheneck | Fasnet 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#18304a}
+header{background:#174c68;color:white;padding:25px 16px;text-align:center}
+header h1{margin:0 0 8px}
+main{max-width:760px;margin:auto;padding:15px}
+input,select,button{font:inherit;padding:11px;border-radius:8px}
+input,select{border:1px solid #aab8c6;max-width:100%}
+button{background:#176a83;color:white;border:0;cursor:pointer}
+button:disabled{background:#8999a3}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+.card{background:white;border-radius:13px;padding:17px;margin:13px 0;box-shadow:0 2px 8px #0001}
+.card h2{font-size:19px;margin:8px 0}
+.date{font-weight:bold;color:#176a83}
+.bus{background:#e3f3f8;padding:10px;border-radius:8px;margin:10px 0}
+.warning{background:#fff0e7;color:#9d3020;padding:10px;border-radius:8px}
+details{margin-top:12px;border-top:1px solid #ddd;padding-top:12px}
+summary{cursor:pointer;font-weight:bold;color:#176a83}
+.role{background:#f2f6fa;padding:12px;border-radius:8px;margin-top:12px}
+.role input{width:100%;margin:8px 0}
+.names{margin:8px 0;overflow-wrap:anywhere}
+#status{font-size:14px}
+footer{text-align:center;padding:20px;color:#667}
+</style>
+</head>
+<body>
+<header>
+<h1>NZ Reicheneck</h1>
+<div>Narrenfahrplan 2027</div>
+<p>Veranstaltungen · Busfahrten · Helferanmeldungen</p>
+</header>
+<main>
+<div class="controls">
+<input id="search" placeholder="Veranstaltung suchen">
+<select id="filter">
+<option value="all">Alle Veranstaltungen</option>
+<option value="bus">Nur Busfahrten</option>
+<option value="umzug">Nur Umzüge</option>
+</select>
+</div>
+<p id="status">Anmeldungen werden geladen ...</p>
+<div id="events"></div>
+</main>
+<footer>NZ Reicheneck · Fasnet 2027</footer>
+<script>
+const SUPABASE =
+"https://vzjxupaomsqknydzqocz.supabase.com";
+const KEY =
+"sb_publishable_ojMxbw--lgHXcKZgFJD27g_oQviaPs";
+const raw = [
+["01-05","Häsabstauben","NZ Neuffen","18:00",0,0,0,0,""],
+["01-06","Häsabstauben","NZ Reicheneck","14:00",0,0,0,0,""],
+["01-07","Häsabstauben","NZ Mottles-Heer Pfullingen","18:00",0,0,0,0,""],
+["01-08","Brauchtumsabend","Gischbl-Weiber St. Johann","20:00",1,43,49,0,"19:00"],
+["01-09","Umzug","Degerschlachter Wildsaua","14:00",0,0,0,1,""],
+["01-10","Umzug","Hungerberg Hexen Münsingen","13:31",1,51,78,1,"11:00"],
+["01-15","Brauchtumsabend","Krum-Hexen Bronnweiler","19:01",0,0,0,0,""],
+["01-16","Fasnetsviertel","NZ Krautscheisser Unterhausen","19:00",0,0,0,0,""],
+["01-17","Kinderfasnet","NZ Reicheneck","12:15",0,0,0,0,""],
+["01-22","Brauchtumsabend","NZ Sickenhausen","",0,0,0,0,""],
+["01-23","Umzug","Hochdorfer Dalba Hexa","",1,50,49,1,""],
+["01-24","Umzug","Männerverein Reutlingen","",0,0,0,1,""],
+["01-29","Überraschungsevent","Überraschung","",1,50,49,0,""],
+["01-30","Kinderfasnet","FNZ Reutlingen Gretle Hexa","",0,0,0,0,""],
+["01-30","Hallenfasnet","FNZ Reutlingen Gretle Hexa","",0,0,0,0,""],
+["01-31","Umzug","NV Dornstetter Drillerhansele","",1,63,78,1,""],
+["02-04","Rathaussturm · Kinderumzug · Besuch",
+"Täleshexen Aichtal · Eningen · Altersheim Orschel-Hagen",
+"",1,52,49,1,""],
+["02-05","Besuch","Rehaklinik Bad Urach","",0,0,0,0,""],
+["02-05","Brauchtumsabend","NZ Hirschau","",1,51,49,0,""],
+["02-06","Umzug","NZ Großengstingen","",1,56,78,1,""],
+["02-07","Umzug","Narrenvereinigung Eglingen","13:30",1,56,78,1,"11:00"],
+["02-08","Umzug","NZ Trochtelfingen","13:31",1,68,78,1,"11:00"],
+["02-09","Umzug","NZ Steinhilben","13:30",1,67,78,1,"11:00"]
+];
+const events = raw.map((r,i)=>({
+id:`fasnet-2027-${r[0]}-${i+1}`,
+date:r[0].split("-").reverse().join(".")+".2027",
+kind:r[1],place:r[2],start:r[3],
+bus:!!r[4],used:r[5],capacity:r[6],
+sign:!!r[7],departure:r[8]
+}));
+let signups = [];
+function safe(text){
+return String(text??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+async function api(path,options={}){
+const response=await fetch(
+SUPABASE+"/rest/v1/"+path,{
+...options,
+headers:{
+apikey:KEY,
+"Content-Type":"application/json",
+...(options.headers||{})
+}
+});
+if(!response.ok){
+throw new Error((await response.text()).slice(0,250));
+}
+return response.status===204?null:response.json();
+}
+function signupBox(event,role,label,capacity){
+const people=signups.filter(s=>
+s.event_id===event.id&&s.role===role
+);
+const full=people.length>=capacity;
+return `
+<div class="role">
+<strong>${label}: ${people.length}/${capacity}</strong>
+<div class="names">
+${people.length?
+people.map(p=>safe(p.member_name)).join(", "):
+"Noch niemand eingetragen"}
+</div>
+<form data-event="${event.id}" data-role="${role}">
+<input name="member" required minlength="3"
+maxlength="80" placeholder="Vor- und Nachname">
+<button type="submit" ${full?"disabled":""}>
+${full?"Vollständig besetzt":"Eintragen"}
+</button>
+</form>
+</
